@@ -7,8 +7,8 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { formatSeconds } from '@/lib/format';
 import type { Series } from '@/lib/summary';
+import { formatSeconds } from '@/lib/time';
 
 const ROW_HEIGHT = 34;
 

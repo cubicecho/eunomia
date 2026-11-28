@@ -1,7 +1,7 @@
 import type { DeviceSummaryRow } from '@/api';
 import { SegmentedButton, SegmentedGroup } from '@/components/ui/segmented';
-import { formatSeconds } from '@/lib/format';
 import { sumSeconds } from '@/lib/summary';
+import { formatSeconds } from '@/lib/time';
 
 interface Props {
   /** Per-device totals for the current range, busiest first. */

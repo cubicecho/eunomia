@@ -1,7 +1,8 @@
 import type { CategoryDaySummary } from '@/api';
-import { addDays, type DateRange } from '@/lib/format';
+import { addDays, daysBetween, startOfWeek } from '@/lib/day';
 import { KINDS, kindTotals } from '@/lib/kinds';
 import { categoryTotals } from '@/lib/summary';
+import type { DateRange } from '@/lib/time';
 
 // Week over week: this week so far against the same stretch of last week.
 //
@@ -25,13 +26,10 @@ export interface WeekWindows {
   days: number;
 }
 
-/** 0 for Monday … 6 for Sunday, for a 'YYYY-MM-DD' read as a date in no zone. */
-const weekdayOf = (day: string): number => (new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7;
-
 /** The windows for the week containing `today` (a calendar day in the user's zone). */
 export function weekWindows(today: string): WeekWindows {
-  const days = weekdayOf(today) + 1;
-  const monday = addDays(today, 1 - days);
+  const monday = startOfWeek(today);
+  const days = daysBetween(monday, today) + 1;
   const lastMonday = addDays(monday, -7);
   return {
     current: { from: monday, to: addDays(monday, days) },

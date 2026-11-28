@@ -4,8 +4,8 @@ import { EntriesCard } from '@/components/merges/entries-card';
 import { MergesCard } from '@/components/merges/merges-card';
 import { StatusLine } from '@/components/status-line';
 import { useAction, useQuery } from '@/hooks/use-query';
-import { rangeOfEverything } from '@/lib/format';
 import { allEntries } from '@/lib/summary';
+import { rangeOfEverything } from '@/lib/time';
 import { useTimeZone } from '@/session';
 
 // The third thing this dashboard can do to a recording after the fact:

@@ -8,8 +8,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Plus, Sparkles, X } from '@/components/ui/icons';
 import { useAction } from '@/hooks/use-query';
-import { type DateRange, formatSeconds } from '@/lib/format';
 import { DEFAULT_KIND } from '@/lib/kinds';
+import { type DateRange, formatSeconds } from '@/lib/time';
 
 interface Props {
   range: DateRange;

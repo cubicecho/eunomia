@@ -21,9 +21,9 @@ import { RuleDialog } from '@/components/rules/rule-dialog';
 import { StatusLine } from '@/components/status-line';
 import { Button } from '@/components/ui/button';
 import { type Run, useAction, useQuery } from '@/hooks/use-query';
-import { type DateRange, formatSeconds, rangeOfLastDays } from '@/lib/format';
 import { escapeRegex } from '@/lib/pattern';
 import { type QueueEntry, sumSeconds, uncategorizedEntries } from '@/lib/summary';
+import { type DateRange, formatSeconds, rangeOfLastDays } from '@/lib/time';
 import { useTimeZone } from '@/session';
 
 // The review queue: what the recorder saw that nothing has labelled yet, biggest

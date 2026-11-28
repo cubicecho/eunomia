@@ -1,6 +1,6 @@
 import { StatTile } from '@/components/stat-tile';
-import { type DateRange, daysInRange, formatSeconds } from '@/lib/format';
 import type { AppTotal, Series } from '@/lib/summary';
+import { type DateRange, daysInRange, formatSeconds } from '@/lib/time';
 
 interface Props {
   range: DateRange;

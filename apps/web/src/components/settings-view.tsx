@@ -15,7 +15,7 @@ import { StatusLine } from '@/components/status-line';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAction } from '@/hooks/use-query';
-import { browserTimeZone } from '@/lib/format';
+import { browserTimeZone } from '@/lib/time';
 import { useSession } from '@/session';
 
 // What the server keeps about the user rather than their data — the time zone

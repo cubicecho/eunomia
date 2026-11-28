@@ -34,7 +34,7 @@ import {
   type SsoSetupQuery,
   type SuggestRulesQuery,
 } from '@eunomia/gql/web';
-import type { DateRange } from '@/lib/format';
+import type { DateRange } from '@/lib/time';
 import type { TimelineSegment } from '@/lib/timeline';
 
 const TOKEN_KEY = 'eunomia.token';

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { DateTimeInput } from '@/components/ui/date-time-input';
 import { SegmentedButton, SegmentedGroup } from '@/components/ui/segmented';
-import { addDays, type DateRange, rangeOfLastDays } from '@/lib/format';
+import { addDays, dayOf, dayToDate } from '@/lib/day';
+import { type DateRange, rangeOfLastDays } from '@/lib/time';
 
 // Whole labels rather than a "Last …" prefix: a range of one day is "Today",
 // not "Last 1 day".
@@ -54,26 +55,26 @@ export function RangePicker({ range, timeZone, onChange }: Props) {
         ))}
       </SegmentedGroup>
       <div className="flex flex-wrap items-center gap-2">
-        <Input
-          type="date"
+        <DateTimeInput
+          mode="date"
           aria-label="From"
           className="w-auto"
-          value={draft.from}
-          onChange={(event) => setDraft({ ...draft, from: event.target.value })}
+          value={dayToDate(draft.from)}
+          onChange={(picked) => setDraft({ ...draft, from: dayOf(picked) ?? draft.from })}
         />
         <span className="text-muted-foreground text-sm">→</span>
-        <Input
-          type="date"
+        <DateTimeInput
+          mode="date"
           aria-label="To"
           className="w-auto"
           aria-invalid={!ordered}
-          value={draft.to}
-          onChange={(event) => setDraft({ ...draft, to: event.target.value })}
+          value={dayToDate(draft.to)}
+          onChange={(picked) => setDraft({ ...draft, to: dayOf(picked) ?? draft.to })}
         />
         <Button
           variant="outline"
           size="sm"
-          disabled={!dirty || !draft.from || !draft.to || !ordered}
+          disabled={!dirty || !ordered}
           onClick={() => onChange(stored(draft))}
           content="Apply"
         />
