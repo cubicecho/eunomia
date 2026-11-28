@@ -8,8 +8,8 @@ import { StatusLine } from '@/components/status-line';
 import { Trash2 } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
 import { useAction, useQuery } from '@/hooks/use-query';
-import { rangeOfEverything } from '@/lib/format';
 import { allEntries } from '@/lib/summary';
+import { rangeOfEverything } from '@/lib/time';
 import { useTimeZone } from '@/session';
 
 // "Forget I ever used this" (Mutation.purgeApp). Names are offered from

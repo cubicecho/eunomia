@@ -13,9 +13,9 @@ import { TopApps } from '@/components/dashboard/top-apps';
 import { WeekTrend } from '@/components/dashboard/week-trend';
 import { LoadError } from '@/components/load-state';
 import { useQuery } from '@/hooks/use-query';
-import { rangeOfLastDays } from '@/lib/format';
 import { kindTotals } from '@/lib/kinds';
 import { categoryTotals, dayRows, sumSeconds, topApps } from '@/lib/summary';
+import { rangeOfLastDays } from '@/lib/time';
 import { useTimeZone } from '@/session';
 
 export function DashboardView({ onNavigate }: { onNavigate(view: View): void }) {

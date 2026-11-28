@@ -10,7 +10,8 @@ import { Alert } from '@/components/ui/alert';
 import { Trash2 } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
 import { useAction, useQuery } from '@/hooks/use-query';
-import { dayIn, instantIn, localIn } from '@/lib/format';
+import { dayOf, today } from '@/lib/day';
+import { instantIn, localIn } from '@/lib/time';
 import { useTimeZone } from '@/session';
 
 // "Delete what I did between these two times" (Mutation.deleteRange). The
@@ -28,7 +29,10 @@ const PRESETS: { label: string; range(now: Date, timeZone: string): [string, str
   { label: 'Last 15 minutes', range: (now, zone) => lastMs(now, zone, 15 * 60_000) },
   { label: 'Last hour', range: (now, zone) => lastMs(now, zone, 60 * 60_000) },
   { label: 'Last 24 hours', range: (now, zone) => lastMs(now, zone, 24 * 60 * 60_000) },
-  { label: 'Today', range: (now, zone) => [`${dayIn(now, zone)}T00:00`, nextMinute(now, zone)] },
+  {
+    label: 'Today',
+    range: (now, zone) => [`${dayOf(now, zone) ?? today(zone)}T00:00`, nextMinute(now, zone)],
+  },
 ];
 
 /**

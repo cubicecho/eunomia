@@ -1,5 +1,6 @@
-import { addDays, instantIn } from '@/lib/format';
+import { addDays } from '@/lib/day';
 import { escapeRegex } from '@/lib/pattern';
+import { instantIn } from '@/lib/time';
 
 // The day timeline's arithmetic, kept out of the component so it can be
 // tested: where a day starts in the user's zone, what a drag over the lanes

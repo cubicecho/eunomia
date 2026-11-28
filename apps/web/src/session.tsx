@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { Me } from '@/api';
-import { browserTimeZone } from '@/lib/format';
+import { browserTimeZone } from '@/lib/time';
 
 /**
  * A session can end mid-view (the token expires, or the server revokes it), and

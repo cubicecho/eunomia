@@ -6,7 +6,8 @@ import { StatusLine } from '@/components/status-line';
 import { Button } from '@/components/ui/button';
 import { Download } from '@/components/ui/icons';
 import { useAction } from '@/hooks/use-query';
-import { addDays, type DateRange, dayIn, rangeOfLastDays } from '@/lib/format';
+import { addDays, today } from '@/lib/day';
+import { type DateRange, rangeOfLastDays } from '@/lib/time';
 import { useTimeZone } from '@/session';
 
 // Taking your data with you. The server hands a file over a chunk per request
@@ -158,7 +159,7 @@ export function ExportCard() {
       description:
         'Every device, category, rule, daily total, activity and raw ping, as gzipped JSON Lines. Never includes API keys or sessions.',
       spec: {
-        name: `eunomia-export-${dayIn(new Date(), timeZone)}.jsonl.gz`,
+        name: `eunomia-export-${today(timeZone)}.jsonl.gz`,
         type: 'application/gzip',
         extension: '.gz',
         gzip: true,

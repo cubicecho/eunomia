@@ -1,9 +1,10 @@
 import { fetchSummary } from '@/api';
 import { CardLayout } from '@/components/card-layout';
 import { EmptyState } from '@/components/empty-state';
-import { Swatch } from '@/components/rules/swatch';
+import { ColorDot } from '@/components/ui/color-dot';
 import { useQuery } from '@/hooks/use-query';
-import { dayIn, formatSeconds } from '@/lib/format';
+import { today } from '@/lib/day';
+import { formatSeconds } from '@/lib/time';
 import { compareWeeks, type Delta, type DeltaRow, weeksSpan, weekWindows } from '@/lib/trends';
 import { cn } from '@/lib/utils';
 
@@ -23,7 +24,7 @@ const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 export function WeekTrend({ timeZone, deviceId }: Props) {
   // Recomputed per render, not memoized: the page stays open across midnight
   // and on Monday the windows have to move with it.
-  const windows = weekWindows(dayIn(new Date(), timeZone));
+  const windows = weekWindows(today(timeZone));
   const span = weeksSpan(windows);
   const { data, error } = useQuery(
     () => fetchSummary(span.from, span.to, deviceId),
@@ -88,7 +89,7 @@ function Section({ title, rows }: { title: string; rows: DeltaRow[] }) {
             className="grid grid-cols-[1fr_4rem_4rem_6rem] items-center gap-2 text-sm"
           >
             <span className="flex min-w-0 items-center gap-2">
-              <Swatch color={row.color} />
+              <ColorDot color={row.color} />
               <span className="truncate" title={row.label}>
                 {row.label}
               </span>

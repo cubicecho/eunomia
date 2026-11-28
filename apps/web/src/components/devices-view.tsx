@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { CircleAlert } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
 import { useAction, useQuery } from '@/hooks/use-query';
-import { ago } from '@/lib/format';
+import { formatAgo, formatDate } from '@/lib/format';
 
 // The dead-agent tell: mobile background sync can lag 15+ minutes, so only
 // longer silences get the warning treatment.
@@ -65,7 +65,8 @@ function DeviceRow({ device, others, run }: RowProps) {
 
   const trimmed = name.trim();
   const renamed = trimmed.length > 0 && trimmed !== device.name;
-  const added = new Date(device.createdAt).toISOString().slice(0, 10);
+  // The reader's day, not UTC's: a device added at 8pm in Chicago was added that day.
+  const added = formatDate(device.createdAt);
   const seenMs = device.lastSeenAt ? Date.now() - new Date(device.lastSeenAt).getTime() : null;
   const stale = seenMs === null || seenMs > STALE_AFTER_MS;
 
@@ -95,7 +96,9 @@ function DeviceRow({ device, others, run }: RowProps) {
         }
       >
         {stale && <CircleAlert aria-hidden className="size-3.5" />}
-        {seenMs === null ? 'never seen' : `seen ${ago(seenMs)}`}
+        {device.lastSeenAt
+          ? `seen ${formatAgo(device.lastSeenAt, undefined, { style: 'narrow' })}`
+          : 'never seen'}
       </span>
       <MergeDevice device={device} others={others} run={run} />
       <ConfirmButton

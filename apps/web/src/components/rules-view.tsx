@@ -14,7 +14,7 @@ import { ContextRulesCard } from '@/components/rules/context-rules-card';
 import { RulePacksCard } from '@/components/rules/rule-packs-card';
 import { StatusLine } from '@/components/status-line';
 import { useAction, useQuery } from '@/hooks/use-query';
-import { rangeOfEverything } from '@/lib/format';
+import { rangeOfEverything } from '@/lib/time';
 import { useTimeZone } from '@/session';
 
 // Loads everything the cards below need in one round trip and owns the

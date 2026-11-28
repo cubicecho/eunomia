@@ -6,8 +6,8 @@ import { StatusLine } from '@/components/status-line';
 import { Button } from '@/components/ui/button';
 import { CircleCheck, X } from '@/components/ui/icons';
 import { useAction, useQuery } from '@/hooks/use-query';
-import { rangeOfLastDays } from '@/lib/format';
 import { onboardingSteps, type StepId } from '@/lib/onboarding';
+import { rangeOfLastDays } from '@/lib/time';
 import { useSession } from '@/session';
 
 /** The tabs a step can send the user to — App.tsx's VIEWS values. */

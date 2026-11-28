@@ -6,8 +6,8 @@ import { ApplyRules } from '@/components/rules/apply-rules';
 import { CategoryRuleForm } from '@/components/rules/category-rule-form';
 import { Pattern } from '@/components/rules/pattern';
 import { addRuleTrigger, editRuleTrigger, RuleDialog } from '@/components/rules/rule-dialog';
-import { Swatch } from '@/components/rules/swatch';
 import { Badge } from '@/components/ui/badge';
+import { ColorDot } from '@/components/ui/color-dot';
 import { Trash2 } from '@/components/ui/icons';
 import {
   Table,
@@ -80,7 +80,7 @@ export function CategoryRulesCard({ categories, rules, samples, run, reload }: P
                       <TableRow key={rule.id}>
                         <TableCell>
                           <span className="flex items-center gap-2">
-                            <Swatch
+                            <ColorDot
                               color={categoryColor(rule.categoryId, category?.color ?? null)}
                             />
                             {name}

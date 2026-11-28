@@ -5,8 +5,8 @@ import { MergeDialog } from '@/components/merges/merge-dialog';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { ChevronRight } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
-import { formatSeconds } from '@/lib/format';
 import type { EntryGroup } from '@/lib/summary';
+import { formatSeconds } from '@/lib/time';
 import { cn } from '@/lib/utils';
 
 interface Props {

@@ -9,8 +9,8 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { formatSeconds, shortDay } from '@/lib/format';
 import type { DayRow, Series } from '@/lib/summary';
+import { formatSeconds, shortDay } from '@/lib/time';
 
 interface Props {
   days: DayRow[];

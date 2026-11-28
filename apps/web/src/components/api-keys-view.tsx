@@ -12,12 +12,11 @@ import { StatusLine } from '@/components/status-line';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { CodeBlock } from '@/components/ui/code';
-import { CopyButton } from '@/components/ui/copy-button';
 import { KeyRound } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
+import { SecretReveal } from '@/components/ui/secret-reveal';
 import { useAction, useQuery } from '@/hooks/use-query';
-import { ago } from '@/lib/format';
+import { formatAgo, formatDate } from '@/lib/format';
 
 // Keys for everything that isn't an agent: an MCP client, a script, another
 // app on the network. Agents get their key from the pairing flow instead, and
@@ -169,8 +168,8 @@ function KeyRow({ apiKey, run }: RowProps) {
 
   const trimmed = name.trim();
   const renamed = trimmed.length > 0 && trimmed !== apiKey.name;
-  const created = new Date(apiKey.createdAt).toISOString().slice(0, 10);
-  const usedMs = apiKey.lastUsedAt ? Date.now() - new Date(apiKey.lastUsedAt).getTime() : null;
+  // The reader's day, not UTC's: a key made at 8pm in Chicago was made that day.
+  const created = formatDate(apiKey.createdAt);
   // An expiry the server has already passed: the row is still listed (the key
   // is only deleted when someone revokes it) but it no longer authenticates.
   const expired = apiKey.expiresAt !== null && new Date(apiKey.expiresAt).getTime() < Date.now();
@@ -195,12 +194,12 @@ function KeyRow({ apiKey, run }: RowProps) {
       <span className="text-muted-foreground grow text-sm">
         created {created}
         {apiKey.expiresAt !== null &&
-          ` · ${expired ? 'expired' : 'expires'} ${new Date(apiKey.expiresAt)
-            .toISOString()
-            .slice(0, 10)}`}
+          ` · ${expired ? 'expired' : 'expires'} ${formatDate(apiKey.expiresAt)}`}
       </span>
       <span className={expired ? 'text-destructive text-sm' : 'text-muted-foreground text-sm'}>
-        {usedMs === null ? 'never used' : `used ${ago(usedMs)}`}
+        {apiKey.lastUsedAt
+          ? `used ${formatAgo(apiKey.lastUsedAt, undefined, { style: 'narrow' })}`
+          : 'never used'}
       </span>
       <ConfirmButton
         variant="destructive-outline"
@@ -235,11 +234,7 @@ function IssuedKey({
       description="This is the only time the key is shown — the server stores a hash of it, not the key. If you lose it, revoke this one and create another."
       contentSlot={
         <>
-          <CodeBlock
-            wrap
-            content={issued?.token ?? ''}
-            actionSlot={<CopyButton value={issued?.token ?? ''} label="Copy key" />}
-          />
+          <SecretReveal value={issued?.token ?? ''} label="API key" />
           <p className="text-muted-foreground text-sm">
             Send it as the <code className="text-xs">x-api-key</code> header.
           </p>

@@ -4,8 +4,7 @@ import { fetchDeviceSignInLink } from '@/api';
 import { CardLayout } from '@/components/card-layout';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { CodeBlock } from '@/components/ui/code';
-import { CopyButton } from '@/components/ui/copy-button';
+import { SecretReveal } from '@/components/ui/secret-reveal';
 import { errorMessage } from '@/hooks/use-query';
 
 /**
@@ -37,13 +36,7 @@ export function DeviceLinkCard() {
       contentClassName="gap-3"
       contentSlot={
         <>
-          {link ? (
-            <CodeBlock
-              wrap
-              content={link}
-              actionSlot={<CopyButton value={link} label="Copy link" />}
-            />
-          ) : null}
+          {link ? <SecretReveal value={link} label="Sign-in link" copyLabel="Copy link" /> : null}
           <div>
             <Button
               variant={link ? 'outline' : 'default'}

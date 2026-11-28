@@ -1,5 +1,5 @@
 import { Merge } from 'lucide-react';
-import { useId, useState } from 'react';
+import { type ComponentProps, useId, useState } from 'react';
 import {
   type Category,
   type CategoryKind,
@@ -14,18 +14,18 @@ import { ConfirmButton } from '@/components/confirm-button';
 import { DialogLayout } from '@/components/dialog-layout';
 import { EmptyState } from '@/components/empty-state';
 import { FormField } from '@/components/form-field';
-import { ColorPicker } from '@/components/rules/color-picker';
 import { KindHints, KindPicker } from '@/components/rules/kind-picker';
-import { Swatch } from '@/components/rules/swatch';
 import { StatusLine } from '@/components/status-line';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ColorDot } from '@/components/ui/color-dot';
+import { ColorPicker } from '@/components/ui/color-picker';
 import { Pencil, Plus, Trash2 } from '@/components/ui/icons';
 import { Input } from '@/components/ui/input';
 import { type Run, useAction } from '@/hooks/use-query';
-import { formatSeconds } from '@/lib/format';
 import { DEFAULT_KIND, kindInfo } from '@/lib/kinds';
 import { CHART_COLORS, categoryColor } from '@/lib/palette';
+import { formatSeconds } from '@/lib/time';
 
 /** What hangs off a category: what a delete would lose, and a merge would move. */
 export interface CategoryUsage {
@@ -87,7 +87,7 @@ interface Props {
 
 export function CategoriesCard({ categories, usage, run, reload }: Props) {
   const [name, setName] = useState('');
-  const [color, setColor] = useState<string>(CHART_COLORS[0]);
+  const [color, setColor] = useState<string | null>(CHART_COLORS[0]);
   const [kind, setKind] = useState<CategoryKind>(DEFAULT_KIND);
   const twins = caseTwins(categories);
 
@@ -112,7 +112,7 @@ export function CategoriesCard({ categories, usage, run, reload }: Props) {
                       key={category.id}
                       className="flex flex-wrap items-center gap-2 border-b border-dashed py-1.5 last:border-0"
                     >
-                      <Swatch color={categoryColor(category.id, category.color)} />
+                      <ColorDot color={categoryColor(category.id, category.color)} />
                       <span className="text-sm">{category.name}</span>
                       {twin && <Badge variant="outline">Same as “{twin.name}”</Badge>}
                       <span className="text-muted-foreground grow text-xs">{usageLabel(used)}</span>
@@ -160,7 +160,12 @@ export function CategoriesCard({ categories, usage, run, reload }: Props) {
               onChange={(event) => setName(event.target.value)}
               required
             />
-            <ColorPicker value={color} onChange={setColor} />
+            <CategoryColorPicker
+              aria-label="Category color"
+              hexLabel="Category color, as hex"
+              value={color}
+              onChange={setColor}
+            />
             <KindPicker value={kind} onChange={setKind} />
             <Button type="submit" size="sm" variant="info" iconSlot={<Plus />} content="Add" />
           </form>
@@ -317,11 +322,13 @@ function EditCategory({ category, onSaved }: { category: Category; onSaved(): vo
           />
           <FormField
             label="Color"
-            asGroup
-            controlSlot={(wired) => (
-              <div {...wired}>
-                <ColorPicker value={color} onChange={setColor} />
-              </div>
+            controlSlot={(wired, { labelId }) => (
+              <CategoryColorPicker
+                {...wired}
+                aria-labelledby={labelId}
+                value={color}
+                onChange={setColor}
+              />
             )}
           />
           <FormField
@@ -349,6 +356,31 @@ function EditCategory({ category, onSaved }: { category: Category; onSaved(): vo
           />
         </>
       )}
+    />
+  );
+}
+
+/**
+ * The chart palette as swatches, rather than a color wheel that can land on two categories
+ * nobody can tell apart. A color set some other way (the API takes any string) shows in the hex
+ * field rather than being dropped, so editing nothing else about a category never quietly changes
+ * its color too. Emptying the hex field is no color of its own: the charts give the category a
+ * stable slot.
+ *
+ * @param props - The picker's own props, with `onChange` taking `null` for no color.
+ * @returns The swatch row and hex field.
+ */
+function CategoryColorPicker({
+  onChange,
+  ...props
+}: Omit<ComponentProps<typeof ColorPicker>, 'onChange' | 'onValueChange' | 'swatches'> & {
+  onChange(color: string | null): void;
+}) {
+  return (
+    <ColorPicker
+      {...props}
+      swatches={CHART_COLORS}
+      onValueChange={(next) => onChange(next === '' ? null : next)}
     />
   );
 }

@@ -1,12 +1,12 @@
 import { type ReactNode, useState } from 'react';
 import { CardLayout } from '@/components/card-layout';
 import { EmptyState } from '@/components/empty-state';
-import { Swatch } from '@/components/rules/swatch';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { ColorDot } from '@/components/ui/color-dot';
 import { ChevronRight } from '@/components/ui/icons';
-import { formatSeconds } from '@/lib/format';
 import { UNCATEGORIZED_COLOR } from '@/lib/palette';
 import { type AppTotal, appCategories, type Segment } from '@/lib/summary';
+import { formatSeconds } from '@/lib/time';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -54,7 +54,7 @@ export function TopApps({ apps }: Props) {
                 key={category.id ?? 'uncategorized'}
                 className="text-muted-foreground flex items-center gap-1.5 text-xs"
               >
-                <Swatch color={category.color} />
+                <ColorDot color={category.color} />
                 {category.name}
               </li>
             ))}

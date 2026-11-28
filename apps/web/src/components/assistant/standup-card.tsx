@@ -8,9 +8,9 @@ import { StatusLine } from '@/components/status-line';
 import { Button } from '@/components/ui/button';
 import { CodeBlock } from '@/components/ui/code';
 import { CopyButton } from '@/components/ui/copy-button';
-import { Input } from '@/components/ui/input';
+import { DateTimeInput } from '@/components/ui/date-time-input';
 import { useAction } from '@/hooks/use-query';
-import { dayIn } from '@/lib/format';
+import { dayOf, dayToDate, today } from '@/lib/day';
 import { useTimeZone } from '@/session';
 
 /**
@@ -20,7 +20,7 @@ import { useTimeZone } from '@/session';
 export function StandupCard() {
   const timeZone = useTimeZone();
   const action = useAction();
-  const [day, setDay] = useState(() => dayIn(new Date(), timeZone));
+  const [day, setDay] = useState(() => today(timeZone));
   const [titles, setTitles] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
 
@@ -33,14 +33,18 @@ export function StandupCard() {
         <>
           <FormField
             label="Day"
-            controlSlot={
-              <Input
-                type="date"
-                className="w-44"
-                value={day}
-                onChange={(event) => event.target.value && setDay(event.target.value)}
+            controlSlot={(wired, { labelId }) => (
+              <DateTimeInput
+                mode="date"
+                {...wired}
+                aria-labelledby={labelId}
+                className="w-56"
+                // The picker hands back the picked day's local midnight, so the reader's own
+                // zone is the one to read it in: it names the day they pressed.
+                value={dayToDate(day)}
+                onChange={(picked) => setDay(dayOf(picked) ?? day)}
               />
-            }
+            )}
           />
           <IncludeTitles checked={titles} onChange={setTitles} />
           {draft !== null ? (

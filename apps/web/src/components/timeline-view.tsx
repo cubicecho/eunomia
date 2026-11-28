@@ -20,11 +20,14 @@ import { LoadError } from '@/components/load-state';
 import { StatusLine } from '@/components/status-line';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { ChevronLeft, ChevronRight, Tag, Trash2, X } from '@/components/ui/icons';
-import { Input } from '@/components/ui/input';
+import { DateTimeInput } from '@/components/ui/date-time-input';
+import { Tag, Trash2, X } from '@/components/ui/icons';
+import { PeriodStepper } from '@/components/ui/period-stepper';
+import { useToday } from '@/components/ui/today';
 import { useAction, useQuery } from '@/hooks/use-query';
-import { addDays, dayIn, formatSeconds } from '@/lib/format';
+import { addDays, dayOf, dayToDate } from '@/lib/day';
 import { categoryColor } from '@/lib/palette';
+import { formatSeconds } from '@/lib/time';
 import {
   activitiesIn,
   clip,
@@ -55,7 +58,9 @@ const MIN_SELECTION_MS = MINUTE;
 
 export function TimelineView() {
   const timeZone = useTimeZone();
-  const [day, setDay] = useState(() => dayIn(new Date(), timeZone));
+  // Today in the user's zone, kept current across midnight for the stepper's Today.
+  const currentDay = useToday(timeZone);
+  const [day, setDay] = useState(currentDay);
   const [zoom, setZoom] = useState<number>(24);
   const [centre, setCentre] = useState<number | null>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
@@ -104,31 +109,24 @@ export function TimelineView() {
         contentSlot={
           <>
             <div className="flex flex-wrap items-center gap-2">
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Previous day"
-                onClick={() => goTo(addDays(day, -1))}
-                iconSlot={<ChevronLeft />}
-              />
-              <Input
-                type="date"
-                aria-label="Day"
-                className="w-40"
-                value={day}
-                onChange={(event) => event.target.value && goTo(event.target.value)}
-              />
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Next day"
-                onClick={() => goTo(addDays(day, 1))}
-                iconSlot={<ChevronRight />}
-              />
-              <Button
-                variant="outline"
-                onClick={() => goTo(dayIn(new Date(), timeZone))}
-                content="Today"
+              <PeriodStepper
+                labelSlot={
+                  <DateTimeInput
+                    mode="date"
+                    aria-label="Day"
+                    className="w-56"
+                    // The picker commits the picked day's local midnight, so it is read back in
+                    // the reader's zone: that is the day they pressed, whatever the user's zone.
+                    value={dayToDate(day)}
+                    onChange={(picked) => goTo(dayOf(picked) ?? day)}
+                  />
+                }
+                previousLabel="Previous day"
+                nextLabel="Next day"
+                onPrevious={() => goTo(addDays(day, -1))}
+                onNext={() => goTo(addDays(day, 1))}
+                isCurrent={day === currentDay}
+                onToday={() => goTo(currentDay)}
               />
               <div className="ml-auto flex items-center gap-1" role="group" aria-label="Zoom">
                 {ZOOMS.map((level) => (
@@ -145,24 +143,16 @@ export function TimelineView() {
                   />
                 ))}
                 {zoom < 24 ? (
-                  <>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      aria-label="Earlier"
-                      disabled={view.from <= bounds.start}
-                      onClick={() => pan(-1)}
-                      iconSlot={<ChevronLeft />}
-                    />
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      aria-label="Later"
-                      disabled={view.to >= bounds.end}
-                      onClick={() => pan(1)}
-                      iconSlot={<ChevronRight />}
-                    />
-                  </>
+                  <PeriodStepper
+                    label={`${clock(view.from, timeZone)}–${clock(view.to, timeZone)}`}
+                    previousLabel="Earlier"
+                    nextLabel="Later"
+                    canGoPrevious={view.from > bounds.start}
+                    canGoNext={view.to < bounds.end}
+                    onPrevious={() => pan(-1)}
+                    onNext={() => pan(1)}
+                    isCurrent
+                  />
                 ) : null}
               </div>
             </div>
